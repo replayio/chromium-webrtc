@@ -263,7 +263,7 @@ bool Port::MaybeObfuscateAddress(const Candidate& c, bool is_final) {
     return false;
   }
 
-  recordreplay::Assert("Port::MaybeObfuscateAddress #1 %d",
+  recordreplay::Assert("Port::MaybeObfuscateAddress.1 %d",
                        c.address().IsAnyIP());
 
   auto copy = c;
@@ -283,7 +283,7 @@ bool Port::MaybeObfuscateAddress(const Candidate& c, bool is_final) {
       RTC_DCHECK_RUN_ON(weak_ptr->thread_);
       weak_ptr->set_mdns_name_registration_status(
           MdnsNameRegistrationStatus::kCompleted);
-      recordreplay::Assert("Port::MaybeObfuscateAddress #2 %d",
+      recordreplay::Assert("Port::MaybeObfuscateAddress.2 %d",
                            copy.address().IsAnyIP());
       weak_ptr->FinishAddingAddress(copy, is_final);
     }
@@ -928,7 +928,7 @@ std::string Port::ToString() const {
   StringBuilder ss;
   ss << "Port[" << ToHex(
        recordreplay::RecordReplayValue(
-         "cricket/Port address",
+         "cricket/Port.address",
          reinterpret_cast<uintptr_t>(this)
        ))
      << ":"

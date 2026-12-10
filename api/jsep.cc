@@ -196,7 +196,7 @@ SessionDescriptionInterface::Create(
     absl::string_view version,
     std::vector<IceCandidateCollection> candidates,
     EncodingOptions encoding_options) {
-  recordreplay::Assert("JsepSessionDescription #1 %lu", id.length());
+  recordreplay::Assert("JsepSessionDescription.1 %lu", id.length());
   if (!description && type != SdpType::kRollback)
     return nullptr;
   return absl::WrapUnique(
@@ -256,7 +256,7 @@ size_t SessionDescriptionInterface::number_of_mediasections() const {
 std::unique_ptr<SessionDescriptionInterface>
 SessionDescriptionInterface::Clone() const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  recordreplay::Assert("JsepSessionDescription #2 %lu",
+  recordreplay::Assert("JsepSessionDescription.2 %lu",
                        recordreplay::PointerId((void*)this));
   return SessionDescriptionInterface::Create(
       sdp_type_, description() ? description()->Clone() : nullptr, id(),

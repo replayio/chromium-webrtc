@@ -1376,7 +1376,7 @@ void JsepTransportController::OnTransportGatheringState_n(
 void JsepTransportController::OnTransportCandidateGathered_n(
     IceTransportInternal* transport,
     const Candidate& candidate) {
-  recordreplay::Assert("JsepTransportController::OnTransportCandidateGathered Start");
+  recordreplay::Assert("JsepTransportController::OnTransportCandidateGathered.Start");
 
   // We should never signal peer-reflexive candidates.
   if (candidate.is_prflx()) {
@@ -1387,7 +1387,7 @@ void JsepTransportController::OnTransportCandidateGathered_n(
   config_.signal_ice_candidates_gathered(transport->transport_name(),
                                          std::vector<Candidate>{candidate});
 
-  recordreplay::Assert("JsepTransportController::OnTransportCandidateGathered Done");
+  recordreplay::Assert("JsepTransportController::OnTransportCandidateGathered.Done");
 }
 
 void JsepTransportController::OnTransportCandidateError_n(

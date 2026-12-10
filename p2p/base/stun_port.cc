@@ -400,7 +400,7 @@ void UDPPort::OnLocalAddressReady(AsyncPacketSocket* /* socket */,
   // least the port is listening.
   MaybeSetDefaultLocalAddress(&addr);
 
-  recordreplay::Assert("UDPPort::OnLocalAddressReady #1 %d", addr.IsAnyIP());
+  recordreplay::Assert("UDPPort::OnLocalAddressReady.1 %d", addr.IsAnyIP());
   AddAddress(addr, addr, SocketAddress(), UDP_PROTOCOL_NAME, "", "",
              IceCandidateType::kHost, ICE_TYPE_PREFERENCE_HOST, 0, "", false);
   MaybePrepareStunCandidate();
