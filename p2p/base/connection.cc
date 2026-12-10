@@ -1393,7 +1393,7 @@ std::string Connection::ToDebugId() const {
   // the length of every log line written, so logs print the recorded address
   // (as Port::ToString does).
   return ToHex(recordreplay::RecordReplayValue(
-      "cricket/Connection address", reinterpret_cast<uintptr_t>(this)));
+      "cricket/Connection.address", reinterpret_cast<uintptr_t>(this)));
 }
 
 uint32_t Connection::ComputeNetworkCost() const {

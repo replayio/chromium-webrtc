@@ -488,7 +488,7 @@ webrtc::AudioSendStream::Stats AudioSendStream::GetStats(
       double total_input_duration;
     } levels = {stats.audio_level, stats.total_input_energy,
                 stats.total_input_duration};
-    recordreplay::RecordReplayBytes("AudioSendStream::GetStats levels",
+    recordreplay::RecordReplayBytes("AudioSendStream::GetStats.levels",
                                     &levels, sizeof(levels));
     stats.audio_level = levels.audio_level;
     stats.total_input_energy = levels.total_input_energy;
